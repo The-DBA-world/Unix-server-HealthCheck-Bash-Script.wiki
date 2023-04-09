@@ -17,7 +17,7 @@ script execution 💯
 
 ## Below are snipped code from the original script:
 
-Check for load average (current data)
+### Check for load average (current data)
 
 ```` shell
 Bold="\x1b[1m"
@@ -33,7 +33,7 @@ echo -e "Current Load Average : $(uptime|grep -o "load average.*"|awk '{print $3
 echo -e "$D$D"
 ````
 
-Print top 5 Memory & CPU consumed process threads
+### Print top 5 Memory & CPU consumed process threads
 ```` shell
 Bold="\x1b[1m"
 Blink="\x1b[5m"
@@ -50,7 +50,7 @@ ps -eo pcpu,pid,ppid,user,stat,args --sort=-pcpu|grep -v $$|head -6|sed 's/$//'
 echo -e "$D$D"
 ````
 
-Check for Memory &SWAP Utilization
+### Check for Memory &SWAP Utilization
 ```` shell
 Bold="\x1b[1m"
 Blink="\x1b[5m"
@@ -74,7 +74,7 @@ $(grep -w SwapFree /proc/meminfo|awk '{print $2/1024/1024}')
 echo -e "$D$D"
 ````
 
-Checking For Process Utilization
+### Checking For Process Utilization
 ```` shell
 Bold="\x1b[1m"
 Blink="\x1b[5m"
@@ -90,7 +90,7 @@ mpstat|tail -2
 echo -e "$D$D"
 ````
 
-Print most recent 5 Reboot events if available
+### Print most recent 5 Reboot events if available
 ````shell
 Bold="\x1b[1m"
 Blink="\x1b[5m"
@@ -105,7 +105,7 @@ last -x 2> /dev/null|grep reboot 1> /dev/null && /usr/bin/last -x 2> /dev/null|g
 echo -e "No system reboot events are recorded."
 echo -e "$D$D"
 ````
-Print most recent 5 shutdown events if available
+### Print most recent 5 shutdown events if available
 ````shell
 Bold="\x1b[1m"
 Blink="\x1b[5m"
@@ -120,7 +120,7 @@ last -x 2> /dev/null|grep shutdown 1> /dev/null && /usr/bin/last -x 2> /dev/null
 echo -e "No shutdown events are recorded."
 echo -e "$D$D"
 ````
-System Login details
+### System Login details
 ````shell
 Bold="\x1b[1m"
 Blink="\x1b[5m"
@@ -136,7 +136,7 @@ who -q
 who -H -a -l
 echo -e "$D$D"
 ````
-Checking For Zombie Processes
+### Checking For Zombie Processes
 ````shell
 Bold="\x1b[1m"
 Blink="\x1b[5m"
